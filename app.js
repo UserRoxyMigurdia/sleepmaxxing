@@ -126,22 +126,15 @@
   }
 
   function timeParts(date) {
-    const parts = new Intl.DateTimeFormat("en-US", {
-      hour: "numeric",
-      minute: "2-digit",
-      hour12: true,
-    }).formatToParts(date);
-
     return {
-      hour: parts.find((part) => part.type === "hour")?.value || "0",
-      minute: parts.find((part) => part.type === "minute")?.value || "00",
-      period: parts.find((part) => part.type === "dayPeriod")?.value || "",
+      hour: String(date.getHours()).padStart(2, "0"),
+      minute: String(date.getMinutes()).padStart(2, "0"),
     };
   }
 
   function formatTime(date) {
-    const { hour, minute, period } = timeParts(date);
-    return `${hour}:${minute} ${period}`;
+    const { hour, minute } = timeParts(date);
+    return `${hour}:${minute}`;
   }
 
   function formatDateLong(date) {
@@ -356,8 +349,7 @@
   }
 
   function updateNowDisplay(now) {
-    const parts = timeParts(now);
-    el.nowDisplayTime.innerHTML = `${parts.hour}:${parts.minute}<span>${parts.period}</span>`;
+    el.nowDisplayTime.textContent = formatTime(now);
     el.nowReadoutText.textContent = `Live · ${formatTime(now)}`;
   }
 
@@ -390,7 +382,7 @@
         <div class="cycle-count"><strong>${item.cycles}</strong><span>cycles</span></div>
         <div class="cycle-info">
           <div class="cycle-kicker"><span>${item.label}</span>${badge}</div>
-          <div class="cycle-time">${parts.hour}:${parts.minute}<small>${parts.period}</small></div>
+          <div class="cycle-time">${parts.hour}:${parts.minute}</div>
           <div class="cycle-sub">${sub}</div>
         </div>
         <div class="cycle-stats">
@@ -609,8 +601,7 @@
   }
 
   function drawBigTime(date, x, baseline) {
-    const parts = timeParts(date);
-    const timeString = `${parts.hour}:${parts.minute}`;
+    const timeString = formatTime(date);
     let size = 250;
 
     ctx.save();
@@ -618,7 +609,7 @@
     if ("letterSpacing" in ctx) ctx.letterSpacing = "-12px";
 
     while (
-      ctx.measureText(timeString).width > W - PAD * 2 - 105 &&
+      ctx.measureText(timeString).width > W - PAD * 2 - 20 &&
       size > 135
     ) {
       size -= 5;
@@ -629,15 +620,7 @@
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
     ctx.fillText(timeString, x, baseline);
-    const timeWidth = ctx.measureText(timeString).width;
     ctx.restore();
-
-    canvasText(parts.period, x + timeWidth + 17, baseline, {
-      size: 35,
-      weight: 500,
-      color: CANVAS_LIME,
-      spacing: 1,
-    });
   }
 
   function drawBackground() {

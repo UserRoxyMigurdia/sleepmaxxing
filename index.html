@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sleep Maxxing Calculator — Best Bedtime &amp; Caffeine Cutoff</title>
-  <meta name="description" content="A free sleep cycle calculator. Find your ideal bedtime for a 7:00 AM wake-up, see how much caffeine is still in your system, and generate a Sleep Maxxing lock-screen wallpaper." />
+  <meta name="description" content="A free sleep cycle calculator. Find your ideal bedtime for a 07:00 wake-up, see how much caffeine is still in your system, and generate a Sleep Maxxing lock-screen wallpaper." />
   <meta name="theme-color" content="#060609" />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
@@ -171,9 +171,9 @@
                   </button>
                 </div>
               </div>
-              <input class="time-input" type="time" id="wakeTime" value="07:00" step="60" aria-label="Wake-up time" />
+              <input class="time-input" type="time" id="wakeTime" value="07:00" step="60" lang="en-GB" aria-label="Wake-up time" />
               <div class="now-display" id="nowDisplay" aria-hidden="true">
-                <span class="now-display-time" id="nowDisplayTime">9:30<span>PM</span></span>
+                <span class="now-display-time" id="nowDisplayTime">21:30</span>
               </div>
               <div class="quick-row" id="quickRow" aria-label="Quick wake-up times">
                 <span class="quick-label" aria-hidden="true">Quick set</span>
@@ -183,7 +183,7 @@
               </div>
               <div class="now-readout" id="nowReadout">
                 <span class="live-dot"></span>
-                <span id="nowReadoutText">Live · 9:30 PM</span>
+                <span id="nowReadoutText">Live · 21:30</span>
                 <button type="button" class="text-btn" id="refreshNow">Refresh</button>
               </div>
             </div>
@@ -200,7 +200,7 @@
                 </div>
               </div>
               <div class="caffeine-controls">
-                <input class="time-input time-input-sm" type="time" id="caffeineTime" value="16:00" step="60" aria-label="Time of last caffeine" />
+                <input class="time-input time-input-sm" type="time" id="caffeineTime" value="16:00" step="60" lang="en-GB" aria-label="Time of last caffeine" />
                 <div class="select-wrap">
                   <select id="caffeineDose" aria-label="Caffeine dose">
                     <option value="160" selected>Energy drink</option>
@@ -237,8 +237,8 @@
                   </svg>
                 </div>
                 <div class="caffeine-copy">
-                  <div class="caffeine-title" id="caffeineTitle">~59 mg caffeine at 11:15 PM</div>
-                  <p class="caffeine-desc" id="caffeineDesc">That's above the 50 mg sleep threshold. Your ideal cutoff was 2:52 PM.</p>
+                  <div class="caffeine-title" id="caffeineTitle">~59 mg caffeine at 23:15</div>
+                  <p class="caffeine-desc" id="caffeineDesc">That's above the 50 mg sleep threshold. Your ideal cutoff was 14:52.</p>
                 </div>
                 <span class="status-pill" id="caffeinePill">WATCH</span>
               </div>
@@ -257,7 +257,7 @@
 
               <div class="caffeine-stats">
                 <div><span>IN YOUR SYSTEM NOW</span><strong id="caffeineNow">~93 mg</strong></div>
-                <div><span>NEXT-TIME CUTOFF</span><strong id="caffeineCutoff">2:52 PM</strong></div>
+                <div><span>NEXT-TIME CUTOFF</span><strong id="caffeineCutoff">14:52</strong></div>
                 <div><span>AT LIGHTS OUT</span><strong id="caffeineAtBed">~59 mg</strong></div>
               </div>
             </div>
@@ -272,7 +272,7 @@
       <div class="wallpaper-copy">
         <span class="section-kicker">03 / THE SHARE CARD</span>
         <h2>Your night,<br /><em>as a lock screen.</em></h2>
-        <p class="section-lede">One tap turns tonight's plan into a 1170 × 2532 dark-mode wallpaper. Post it, set it, or send it to the friend who keeps drinking espresso at 4 PM.</p>
+        <p class="section-lede">One tap turns tonight's plan into a 1170 × 2532 dark-mode wallpaper. Post it, set it, or send it to the friend who keeps drinking espresso at 16:00.</p>
 
         <ul class="feature-list">
           <li><span>01</span><div><strong>Your golden lights-out time</strong><small>Big enough to see through half-closed eyes.</small></div></li>
@@ -355,7 +355,7 @@
 
         <article class="faq-item">
           <h3>Why does the calculator add 15 minutes?</h3>
-          <p>Sleep latency is the time between getting into bed and actually falling asleep. For healthy adults it averages about 15 minutes, though it can be longer when you're stressed or caffeinated. Counting it separately keeps the math honest: lights-out at 11:15 PM with a 7:00 AM alarm gives you 7 hours 30 minutes asleep, not 7 hours 45. If you usually fall asleep faster or slower, adjust the bedtime by the difference.</p>
+          <p>Sleep latency is the time between getting into bed and actually falling asleep. For healthy adults it averages about 15 minutes, though it can be longer when you're stressed or caffeinated. Counting it separately keeps the math honest: lights-out at 23:15 with a 07:00 alarm gives you 7 hours 30 minutes asleep, not 7 hours 45. If you usually fall asleep faster or slower, adjust the bedtime by the difference.</p>
         </article>
       </div>
 
