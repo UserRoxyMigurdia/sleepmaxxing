@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sleep Maxxing Calculator — Best Bedtime &amp; Caffeine Cutoff</title>
+  <meta name="description" content="A free sleep cycle calculator. Find your ideal bedtime for a 7:00 AM wake-up, see how much caffeine is still in your system, and generate a Sleep Maxxing lock-screen wallpaper." />
+  <meta name="theme-color" content="#060609" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sleep Maxxing" />
+  <meta property="og:title" content="Sleep Maxxing — Wake up actually rested" />
+  <meta property="og:description" content="Time your 90-minute sleep cycles, outsmart caffeine, and turn tonight's plan into a shareable lock screen." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060609'/%3E%3Cpath d='M46 39.5A19 19 0 0 1 24.5 18 20 20 0 1 0 46 39.5Z' fill='none' stroke='%23d8ff5f' stroke-width='3.2'/%3E%3Ccircle cx='44' cy='17' r='2.6' fill='%23d8ff5f'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Sleep Maxxing Calculator",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Any",
+        "description": "A free sleep cycle and caffeine metabolism calculator that turns your bedtime plan into a shareable lock-screen wallpaper.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Sleep Maxxing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sleep Maxxing is the practice of treating sleep like a performance lever instead of leftover time. It uses 90-minute sleep cycles, a consistent caffeine cutoff, and a dark, cool bedroom to make tomorrow's energy more predictable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does a 90-minute sleep cycle calculator work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It counts backward from your alarm in roughly 90-minute blocks, adding about 15 minutes to fall asleep. The result is a set of bedtimes that aim to wake you between cycles rather than in the middle of one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does caffeine stay in your system?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Caffeine has an average half-life of about five hours, so half a dose is still circulating five hours after your last sip. Real half-life ranges from roughly three to seven hours depending on genetics, liver function, pregnancy, medications, and smoking."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a caffeine cutoff time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A caffeine cutoff is the latest time you can finish a caffeinated drink and still have about 50 mg or less in your system at bedtime. The calculator works backward from lights-out using a five-hour half-life."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is six hours of sleep enough?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For most adults, no. Major sleep organizations recommend seven to nine hours per night. A four-cycle night can be a useful stopgap after an occasional late night, but it should not become the default."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I fall asleep faster tonight?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dim the lights, put screens out of reach, keep the room around 18 to 20 degrees Celsius, respect your caffeine cutoff, and use a short wind-down routine. If your mind races, write tomorrow's tasks on paper before getting into bed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the calculator add 15 minutes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sleep latency is the time between getting into bed and falling asleep. It averages about 15 minutes for healthy adults, so the calculator counts it separately to keep the sleep math honest."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to calculator</a>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-violet"></div>
+    <div class="orb orb-lime"></div>
+    <div class="orb orb-blue"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Sleep Maxxing home">
+        <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M21.7 17.6A8.8 8.8 0 0 1 10.4 6.3 9.2 9.2 0 1 0 21.7 17.6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          <circle cx="20.6" cy="7.4" r="1.2" fill="currentColor"/>
+        </svg>
+        <span>SLEEPMAXXING</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#wallpaper">Wallpaper</a>
+        <a href="#faq">The science</a>
+      </nav>
+      <a class="nav-cta" href="#calculator">Plan my night <span aria-hidden="true">↘</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> THE 90-MINUTE METHOD</div>
+        <h1>Wake up<br /><em>actually</em><br />rested.</h1>
+        <p class="hero-lede">Time your sleep cycles. Outsmart caffeine. Build tomorrow's energy tonight — with two numbers and zero guesswork.</p>
+
+        <div class="hero-stats" aria-label="Calculator assumptions">
+          <div class="hero-stat">
+            <strong>90<span>min</span></strong>
+            <small>sleep cycle</small>
+          </div>
+          <div class="hero-stat">
+            <strong>5<span>hr</span></strong>
+            <small>caffeine half-life</small>
+          </div>
+          <div class="hero-stat">
+            <strong>15<span>min</span></strong>
+            <small>to fall asleep</small>
+          </div>
+        </div>
+
+        <p class="hero-foot"><span class="live-dot"></span> Free · No account · Runs in your browser</p>
+      </div>
+
+      <div class="calc-shell" id="calculator">
+        <div class="calc-card">
+          <div class="calc-head">
+            <div>
+              <span class="section-kicker">TONIGHT'S PLAN</span>
+              <h2>Build your night</h2>
+            </div>
+            <div class="mode-toggle" role="group" aria-label="Planning mode">
+              <button type="button" class="mode-btn is-active" data-mode="wake" aria-pressed="true">Wake-up time</button>
+              <button type="button" class="mode-btn" data-mode="now" aria-pressed="false">Sleep now</button>
+            </div>
+          </div>
+
+          <div class="input-grid">
+            <div class="field">
+              <div class="field-top">
+                <label for="wakeTime" id="wakeLabel">Tomorrow's wake-up</label>
+                <span class="field-badge" id="wakeBadge">ALARM</span>
+              </div>
+              <input class="time-input" type="time" id="wakeTime" value="07:00" step="60" aria-label="Wake-up time" />
+              <div class="now-display" id="nowDisplay" aria-hidden="true">
+                <span class="now-display-time" id="nowDisplayTime">9:30<span>PM</span></span>
+              </div>
+              <div class="quick-row" id="quickRow" aria-label="Quick wake-up times">
+                <button type="button" class="quick-chip" data-time="06:00">06:00</button>
+                <button type="button" class="quick-chip is-active" data-time="07:00">07:00</button>
+                <button type="button" class="quick-chip" data-time="08:00">08:00</button>
+              </div>
+              <div class="now-readout" id="nowReadout">
+                <span class="live-dot"></span>
+                <span id="nowReadoutText">Live · 9:30 PM</span>
+                <button type="button" class="text-btn" id="refreshNow">Refresh</button>
+              </div>
+            </div>
+
+            <div class="field field-caffeine">
+              <div class="field-top">
+                <label for="caffeineTime">Last caffeine</label>
+                <span class="field-badge" id="doseBadge">160 MG</span>
+              </div>
+              <div class="caffeine-controls">
+                <input class="time-input time-input-sm" type="time" id="caffeineTime" value="16:00" step="60" aria-label="Time of last caffeine" />
+                <div class="select-wrap">
+                  <select id="caffeineDose" aria-label="Caffeine dose">
+                    <option value="160" selected>Energy drink</option>
+                    <option value="95">Coffee / espresso</option>
+                    <option value="40">Tea / milk tea</option>
+                    <option value="0">No caffeine</option>
+                  </select>
+                </div>
+              </div>
+              <p class="field-hint" id="doseHint">≈ 5 h half-life · 80 mg left after 5 h</p>
+            </div>
+          </div>
+
+          <div class="plan-meta">
+            <span id="planDate">For Saturday, December 12</span>
+            <span class="meta-dot" aria-hidden="true">•</span>
+            <span>includes 15 min to fall asleep</span>
+          </div>
+
+          <div class="results" id="results" aria-live="polite">
+            <div class="results-head">
+              <span class="section-kicker" id="resultsKicker">YOUR THREE WINDOWS</span>
+              <span class="results-note" id="resultsNote">In bed by</span>
+            </div>
+            <div class="plan-alert" id="planAlert" hidden></div>
+            <div class="cycle-list" id="cycleList"></div>
+
+            <div class="caffeine-panel is-warn" id="caffeinePanel">
+              <div class="caffeine-main">
+                <div class="caffeine-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M5 8.5h11v5.2a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V8.5Z" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M16 10h1.6a2.4 2.4 0 0 1 0 4.8H16M8 3.5v2M12 3.5v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="caffeine-copy">
+                  <div class="caffeine-title" id="caffeineTitle">~59 mg caffeine at 11:15 PM</div>
+                  <p class="caffeine-desc" id="caffeineDesc">That's above the 50 mg sleep threshold. Your ideal cutoff was 2:52 PM.</p>
+                </div>
+                <span class="status-pill" id="caffeinePill">WATCH</span>
+              </div>
+
+              <div class="caffeine-meter" aria-hidden="true">
+                <div class="meter-track">
+                  <span class="meter-fill" id="meterFill"></span>
+                  <span class="meter-threshold"></span>
+                </div>
+                <div class="meter-labels">
+                  <span>0 mg</span>
+                  <span>50 mg sleep threshold</span>
+                  <span>200+ mg</span>
+                </div>
+              </div>
+
+              <div class="caffeine-stats">
+                <div><span>IN YOUR SYSTEM NOW</span><strong id="caffeineNow">~93 mg</strong></div>
+                <div><span>NEXT-TIME CUTOFF</span><strong id="caffeineCutoff">2:52 PM</strong></div>
+                <div><span>AT LIGHTS OUT</span><strong id="caffeineAtBed">~59 mg</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="calc-footnote"><span class="dot" aria-hidden="true"></span> Estimates based on average adult sleep cycles. Your mileage may vary.</p>
+      </div>
+    </section>
+
+    <section class="wallpaper-section" id="wallpaper">
+      <div class="wallpaper-copy">
+        <span class="section-kicker">03 / THE SHARE CARD</span>
+        <h2>Your night,<br /><em>as a lock screen.</em></h2>
+        <p class="section-lede">One tap turns tonight's plan into a 1170 × 2532 dark-mode wallpaper. Post it, set it, or send it to the friend who keeps drinking espresso at 4 PM.</p>
+
+        <ul class="feature-list">
+          <li><span>01</span><div><strong>Your golden lights-out time</strong><small>Big enough to see through half-closed eyes.</small></div></li>
+          <li><span>02</span><div><strong>Every cycle option</strong><small>6, 5, and 4 cycles, all on one card.</small></div></li>
+          <li><span>03</span><div><strong>Your caffeine cutoff</strong><small>The number that actually changes tomorrow.</small></div></li>
+        </ul>
+
+        <div class="wallpaper-actions">
+          <button type="button" class="btn btn-primary" id="openWallpaper">
+            Generate wallpaper
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="btn btn-ghost" id="copyCaption">Copy caption</button>
+        </div>
+        <p class="wallpaper-note"><span class="live-dot"></span> Live preview · updates with your plan</p>
+      </div>
+
+      <div class="phone-stage">
+        <div class="phone-glow" aria-hidden="true"></div>
+        <div class="phone">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-screen">
+            <canvas id="wallpaperPreview" width="1170" height="2532" aria-label="Preview of your Sleep Maxxing lock-screen wallpaper"></canvas>
+          </div>
+          <span class="phone-button phone-button-a" aria-hidden="true"></span>
+          <span class="phone-button phone-button-b" aria-hidden="true"></span>
+        </div>
+        <div class="phone-meta">
+          <span>1170 × 2532</span>
+          <span class="meta-dot">•</span>
+          <span>PNG</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="faq-head">
+        <span class="section-kicker">04 / THE SCIENCE</span>
+        <h2>Sleep Maxxing, <em>explained.</em></h2>
+        <p>No biohacking mysticism. Just the numbers behind your bedtime — and the caveats that matter.</p>
+      </div>
+
+      <div class="faq-grid">
+        <article class="faq-item">
+          <h3>What is Sleep Maxxing?</h3>
+          <p>Sleep Maxxing is the practice of treating sleep like a performance lever instead of leftover time. Instead of chasing a perfect eight hours, you work with your body's natural 90-minute sleep cycles: timing lights-out so you wake between cycles, cutting caffeine early enough for it to clear, and keeping your bedroom dark and cool. The goal isn't a perfect score — it's making tomorrow's energy predictable.</p>
+        </article>
+
+        <article class="faq-item">
+          <h3>How does a 90-minute sleep cycle calculator work?</h3>
+          <p>Sleep cycles run roughly 90 minutes, moving from light sleep into deep sleep and REM. Waking mid-cycle can feel groggy even after a long night, which is why the calculator counts backward from your alarm in 90-minute blocks. It adds 15 minutes for sleep latency — the average time it takes to fall asleep — and shows 6, 5, and 4-cycle options. Five cycles (about 7.5 hours in bed) is the sweet spot for most adults; six offers more recovery, while four is a floor rather than a target.</p>
+        </article>
+
+        <article class="faq-item">
+          <h3>How long does caffeine stay in your system?</h3>
+          <p>Caffeine's average half-life is about five hours, meaning half of a dose is still circulating five hours after your last sip. A 160 mg energy drink can leave roughly 80 mg after five hours and 40 mg after ten. Real half-life varies from about three to seven hours depending on genetics, liver function, pregnancy, oral contraceptives, smoking, and some medications. That's why the calculator uses a 50 mg threshold: it's a practical warning line, not a universal rule.</p>
+        </article>
+
+        <article class="faq-item">
+          <h3>What is a caffeine cutoff time?</h3>
+          <p>Your caffeine cutoff is the latest time you can finish a caffeinated drink and still have roughly 50 mg or less in your bloodstream when you get into bed. The calculator works backward from your recommended bedtime using a five-hour half-life. A 95 mg americano needs about 4.6 hours to fall from 95 mg to 50 mg, while a 160 mg energy drink needs about 8.4 hours. Land later than that cutoff and expect slower sleep onset and less deep sleep.</p>
+        </article>
+
+        <article class="faq-item">
+          <h3>Is six hours of sleep enough?</h3>
+          <p>For most adults, no. Major sleep organizations recommend seven to nine hours per night, and six hours is below that range. A 4-cycle night can be useful after an occasional late night, but not as a default. If you regularly aim for six hours, the calculator will show it as the minimum option for a reason: performance, mood, and glucose regulation tend to suffer before you consciously feel sleep-deprived.</p>
+        </article>
+
+        <article class="faq-item">
+          <h3>How can I fall asleep faster tonight?</h3>
+          <p>Keep the last hour boring: dim lights, put screens out of reach, and keep the room around 18–20°C (65–68°F). Finish caffeine by your cutoff, avoid alcohol as a sleep aid, and try a short wind-down routine — a shower, stretching, or ten minutes of reading. If your mind races, write tomorrow's tasks on paper so your brain can stop rehearsing them. If you're awake for more than 20 minutes, get up and do something dull in low light until sleepiness returns.</p>
+        </article>
+
+        <article class="faq-item">
+          <h3>Why does the calculator add 15 minutes?</h3>
+          <p>Sleep latency is the time between getting into bed and actually falling asleep. For healthy adults it averages about 15 minutes, though it can be longer when you're stressed or caffeinated. Counting it separately keeps the math honest: lights-out at 11:15 PM with a 7:00 AM alarm gives you 7 hours 30 minutes asleep, not 7 hours 45. If you usually fall asleep faster or slower, adjust the bedtime by the difference.</p>
+        </article>
+      </div>
+
+      <p class="faq-disclaimer">Sleep Maxxing is an educational wellness tool, not medical advice. Sleep-cycle length and caffeine metabolism vary by person. If you have a sleep disorder, take medication, or are pregnant, talk to a clinician before changing your routine.</p>
+    </section>
+
+    <section class="closing-cta">
+      <span class="section-kicker">ONE LAST THING</span>
+      <p>Tomorrow is built tonight.</p>
+      <a class="btn btn-primary" href="#calculator">Make my plan <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Sleep Maxxing home">
+          <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M21.7 17.6A8.8 8.8 0 0 1 10.4 6.3 9.2 9.2 0 1 0 21.7 17.6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <circle cx="20.6" cy="7.4" r="1.2" fill="currentColor"/>
+          </svg>
+          <span>SLEEPMAXXING</span>
+        </a>
+        <p>The best sleep of your life is a math problem.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#wallpaper">Wallpaper</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Sleep Maxxing</span>
+      <span>Built for better mornings. Not medical advice.</span>
+    </div>
+  </footer>
+
+  <div class="modal" id="wallpaperModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeModal" aria-label="Close wallpaper preview">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal-preview">
+        <img id="wallpaperImage" alt="Your Sleep Maxxing lock-screen wallpaper" />
+      </div>
+      <div class="modal-side">
+        <span class="section-kicker">READY TO POST</span>
+        <h3 id="modalTitle">Your night,<br /><em>ready to share.</em></h3>
+        <p>Download the full-resolution PNG for your lock screen, or share it straight to the group chat.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" id="downloadWallpaper">Download PNG</button>
+          <button type="button" class="btn btn-ghost" id="shareWallpaper">Share</button>
+          <button type="button" class="btn btn-ghost" id="copyCaptionModal">Copy caption</button>
+        </div>
+        <p class="modal-meta">1170 × 2532 px · PNG · Free to use</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
