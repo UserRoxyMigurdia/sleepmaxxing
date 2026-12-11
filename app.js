@@ -61,7 +61,6 @@
     closeModal: $("#closeModal"),
     wallpaperImage: $("#wallpaperImage"),
     downloadWallpaper: $("#downloadWallpaper"),
-    shareWallpaper: $("#shareWallpaper"),
     copyCaptionModal: $("#copyCaptionModal"),
     toast: $("#toast"),
     year: $("#year"),
@@ -973,7 +972,7 @@
   }
 
   /* -------------------------------------------------------
-     Caption / export / share
+     Caption / export
      ------------------------------------------------------- */
   function buildCaption(plan) {
     const bedtime = plan.mainLabel === "GET IN BED NOW" ? "now" : formatTime(plan.mainTime);
@@ -1061,38 +1060,6 @@
     } finally {
       button.disabled = false;
       button.textContent = original;
-    }
-  }
-
-  async function shareWallpaper() {
-    const plan = buildPlan();
-    drawWallpaper(plan);
-
-    try {
-      const blob = await canvasBlob();
-      const file = new File([blob], `sleepmaxxing-${dateKey(plan.now)}.png`, {
-        type: "image/png",
-      });
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: "Sleep Maxxing",
-          text: buildCaption(plan),
-        });
-        return;
-      }
-
-      const copied = await copyText(buildCaption(plan));
-      showToast(
-        copied
-          ? "Sharing isn't supported here — caption copied. Download the PNG to post it."
-          : "Sharing isn't supported in this browser."
-      );
-    } catch (error) {
-      if (error && error.name === "AbortError") return;
-      const copied = await copyText(buildCaption(plan));
-      if (copied) showToast("Caption copied — paste it with your wallpaper.");
     }
   }
 
@@ -1264,7 +1231,6 @@
     });
 
     el.downloadWallpaper.addEventListener("click", downloadWallpaper);
-    el.shareWallpaper.addEventListener("click", shareWallpaper);
     el.copyCaption.addEventListener("click", handleCopyCaption);
     el.copyCaptionModal.addEventListener("click", handleCopyCaption);
 

@@ -11,7 +11,7 @@ A zero-backend sleep-cycle and caffeine-metabolism calculator, plus a shareable 
 - Models caffeine with a **5-hour half-life** and calculates how much is still in your system at each bedtime.
 - Warns when estimated caffeine at lights-out is above **50 mg**, and calculates the latest caffeine cutoff for a clean night.
 - Has a **Sleep now** mode that works forward from the current time.
-- Generates a **1170 × 2532 PNG lock-screen wallpaper** with the plan, cycle windows, and caffeine cutoff. Download, share, or copy a ready-made caption.
+- Generates a **1170 × 2532 PNG lock-screen wallpaper** with the plan, cycle windows, and caffeine cutoff. Download it or copy a ready-made caption.
 - Includes a 585-word English FAQ with `FAQPage` structured data for SEO.
 
 No frameworks, no build step, no server, no tracking.
