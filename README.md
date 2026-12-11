@@ -2,7 +2,7 @@
 
 A zero-backend sleep-cycle and caffeine-metabolism calculator, plus a shareable lock-screen wallpaper generator.
 
-**Live site:** GitHub Pages (see the repository's Environments / Pages settings once the first deployment finishes).
+**Live site:** <https://userroxymigurdia.github.io/sleepmaxxing/>
 
 ## What it does
 
