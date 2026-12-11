@@ -54,6 +54,7 @@
     caffeineCutoff: $("#caffeineCutoff"),
     caffeineAtBed: $("#caffeineAtBed"),
     wallpaperCanvas: $("#wallpaperPreview"),
+    phonePreview: $("#phonePreview"),
     openWallpaper: $("#openWallpaper"),
     copyCaption: $("#copyCaption"),
     modal: $("#wallpaperModal"),
@@ -1247,6 +1248,30 @@
     el.refreshNow.addEventListener("click", () => {
       render();
       showToast("Plan refreshed to the current time.");
+    });
+
+    $$("[data-time-picker]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const input = document.getElementById(button.dataset.timePicker);
+        if (!input) return;
+
+        input.focus({ preventScroll: true });
+        if (typeof input.showPicker === "function") {
+          try {
+            input.showPicker();
+            return;
+          } catch {
+            // Fall through to focus-only behavior on unsupported browsers.
+          }
+        }
+      });
+    });
+
+    el.phonePreview.addEventListener("click", openWallpaperModal);
+    el.phonePreview.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      openWallpaperModal();
     });
 
     el.openWallpaper.addEventListener("click", openWallpaperModal);

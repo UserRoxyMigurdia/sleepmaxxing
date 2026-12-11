@@ -160,16 +160,23 @@
           </div>
 
           <div class="input-grid">
-            <div class="field">
+            <div class="field field-wake">
               <div class="field-top">
                 <label for="wakeTime" id="wakeLabel">Tomorrow's wake-up</label>
-                <span class="field-badge" id="wakeBadge">ALARM</span>
+                <div class="field-tools">
+                  <span class="field-badge" id="wakeBadge">ALARM</span>
+                  <button type="button" class="edit-cue" data-time-picker="wakeTime" aria-label="Edit wake-up time" title="Edit wake-up time">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.2 11.2-.6 2.2 2.2-.6 7.1-7.1-1.6-1.6-7.1 7.1Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="m9.7 5.3 1.6 1.6" stroke="currentColor" stroke-width="1.2"/></svg>
+                    Edit
+                  </button>
+                </div>
               </div>
               <input class="time-input" type="time" id="wakeTime" value="07:00" step="60" aria-label="Wake-up time" />
               <div class="now-display" id="nowDisplay" aria-hidden="true">
                 <span class="now-display-time" id="nowDisplayTime">9:30<span>PM</span></span>
               </div>
               <div class="quick-row" id="quickRow" aria-label="Quick wake-up times">
+                <span class="quick-label" aria-hidden="true">Quick set</span>
                 <button type="button" class="quick-chip" data-time="06:00">06:00</button>
                 <button type="button" class="quick-chip is-active" data-time="07:00">07:00</button>
                 <button type="button" class="quick-chip" data-time="08:00">08:00</button>
@@ -184,7 +191,13 @@
             <div class="field field-caffeine">
               <div class="field-top">
                 <label for="caffeineTime">Last caffeine</label>
-                <span class="field-badge" id="doseBadge">160 MG</span>
+                <div class="field-tools">
+                  <span class="field-badge" id="doseBadge">160 MG</span>
+                  <button type="button" class="edit-cue" data-time-picker="caffeineTime" aria-label="Edit last caffeine time" title="Edit last caffeine time">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.2 11.2-.6 2.2 2.2-.6 7.1-7.1-1.6-1.6-7.1 7.1Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="m9.7 5.3 1.6 1.6" stroke="currentColor" stroke-width="1.2"/></svg>
+                    Edit
+                  </button>
+                </div>
               </div>
               <div class="caffeine-controls">
                 <input class="time-input time-input-sm" type="time" id="caffeineTime" value="16:00" step="60" aria-label="Time of last caffeine" />
@@ -272,20 +285,27 @@
             Generate wallpaper
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <button type="button" class="btn btn-ghost" id="copyCaption">Copy caption</button>
+          <button type="button" class="btn btn-ghost" id="copyCaption">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v6A1.5 1.5 0 0 0 5.5 13H7" stroke="currentColor" stroke-width="1.4"/></svg>
+            Copy caption
+          </button>
         </div>
         <p class="wallpaper-note"><span class="live-dot"></span> Live preview · updates with your plan</p>
       </div>
 
       <div class="phone-stage">
         <div class="phone-glow" aria-hidden="true"></div>
-        <div class="phone">
+        <div class="phone" id="phonePreview" role="button" tabindex="0" aria-label="Open the full-size wallpaper preview">
           <div class="phone-notch" aria-hidden="true"></div>
           <div class="phone-screen">
             <canvas id="wallpaperPreview" width="1170" height="2532" aria-label="Preview of your Sleep Maxxing lock-screen wallpaper"></canvas>
           </div>
           <span class="phone-button phone-button-a" aria-hidden="true"></span>
           <span class="phone-button phone-button-b" aria-hidden="true"></span>
+          <span class="phone-cta" aria-hidden="true">
+            Open full size
+            <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
         </div>
         <div class="phone-meta">
           <span>1170 × 2532</span>
@@ -387,9 +407,18 @@
         <h3 id="modalTitle">Your night,<br /><em>ready to share.</em></h3>
         <p>Download the full-resolution PNG for your lock screen, or share it straight to the group chat.</p>
         <div class="modal-actions">
-          <button type="button" class="btn btn-primary" id="downloadWallpaper">Download PNG</button>
-          <button type="button" class="btn btn-ghost" id="shareWallpaper">Share</button>
-          <button type="button" class="btn btn-ghost" id="copyCaptionModal">Copy caption</button>
+          <button type="button" class="btn btn-primary" id="downloadWallpaper">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9M6.5 9 10 12.5 13.5 9M4 16h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download PNG
+          </button>
+          <button type="button" class="btn btn-ghost" id="shareWallpaper">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="15" cy="5" r="2.1" stroke="currentColor" stroke-width="1.4"/><circle cx="5" cy="10" r="2.1" stroke="currentColor" stroke-width="1.4"/><circle cx="15" cy="15" r="2.1" stroke="currentColor" stroke-width="1.4"/><path d="m7 9 6-3M7 11l6 3" stroke="currentColor" stroke-width="1.4"/></svg>
+            Share
+          </button>
+          <button type="button" class="btn btn-ghost" id="copyCaptionModal">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v6A1.5 1.5 0 0 0 5.5 13H7" stroke="currentColor" stroke-width="1.4"/></svg>
+            Copy caption
+          </button>
         </div>
         <p class="modal-meta">1170 × 2532 px · PNG · Free to use</p>
       </div>
